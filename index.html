@@ -1,0 +1,110 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Виртуальная библиотека</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            text-align: center;
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            width: 400px;
+        }
+        #searchBtn {
+            background-color: #add8e6;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        #progressBar {
+            width: 100%;
+            background-color: #ddd;
+            height: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 20px;
+            display: none;
+        }
+        #progress {
+            height: 100%;
+            width: 0%;
+            background-color: #4caf50;
+        }
+        #result {
+            margin-top: 20px;
+        }
+        a {
+            color: blue;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="message"><img src="https://i.ibb.co/n8NmcHjw/1.png" width="120"><br><br>Assalomu alaykum, meni ismim Soniya, Men sizning virtual kutubxonachingizman. Men kitob izlashingizda yordam bera olaman.<br><b>Siz qanday kitobni izlamoqdasiz?</b></div>
+    <input type="text" id="bookInput" placeholder="Izlayotgan kitobingiz nomini kiriting" style="width: 100%; padding: 10px; margin-top: 20px;">
+    <button id="searchBtn">Kitobni izla</button>
+
+    <div id="progressBar">
+        <div id="progress"></div>
+    </div>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    const searchBtn = document.getElementById('searchBtn');
+    const bookInput = document.getElementById('bookInput');
+    const message = document.getElementById('message');
+    const progressBar = document.getElementById('progressBar');
+    const progress = document.getElementById('progress');
+    const result = document.getElementById('result');
+
+    searchBtn.addEventListener('click', () => {
+        const bookName = bookInput.value.trim();
+        if (!bookName) {
+            alert("Izlayotgan kitobingiz nomini kiriting.");
+            return;
+        }
+
+        // Обнуляем состояние
+        result.innerHTML = "";
+        message.textContent = "Kitobingizni izlamoqdaman...";
+        progressBar.style.display = "block";
+        progress.style.width = "0%";
+
+        let seconds = 20;
+        const interval = setInterval(() => {
+            seconds--;
+            progress.style.width = ((20 - seconds) / 20 * 100) + "%";
+            if (seconds <= 0) {
+                clearInterval(interval);
+                progressBar.style.display = "none";
+
+                // Генерация ссылки на поиск
+                const query = encodeURIComponent(`${bookName} filetype:pdf`);
+                const searchUrl = `https://yandex.ru/search/?text=${query}`;
+
+                message.textContent = "Siz izlayotgan kitobingizni topdim, quyidagi havolaga bosing:";
+                result.innerHTML = `<a href="${searchUrl}" target="_blank">Ko'rish "${bookName}" (pdf)</a>`;
+            }
+        }, 1000);
+    });
+</script>
+
+</body>
+</html>
